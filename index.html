@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Alina 的个人作品集，分享学习项目、写作与绘画、运动和社区生活。">
+  <meta name="theme-color" content="#efedff">
+  <title>Alina · 个人作品集</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #222043;
+      --muted: #514e68;
+      --purple: #4d369f;
+      --lavender: #efedff;
+      --line: #d8d2f1;
+      --paper: #fff;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-size: 1rem; line-height: 1.75; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--purple); outline-offset: 5px; }
+    p, h1, h2, figure { margin: 0; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .wrap { width: min(72rem, calc(100% - 2.5rem)); margin-inline: auto; }
+    .skip {
+      position: absolute; top: .5rem; left: 1rem; z-index: 2; transform: translateY(-180%);
+      background: white; color: var(--purple); padding: .65rem 1rem;
+    }
+    .skip:focus { transform: translateY(0); }
+    .masthead { background: var(--lavender); }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); padding: .85rem 0; }
+    .brand { font: 700 2rem/1 Georgia, serif; letter-spacing: -.05em; padding-block: .25rem; }
+    .nav { display: flex; flex-wrap: wrap; gap: .125rem 1.15rem; }
+    .nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; white-space: nowrap; }
+    .nav a:hover, .back:hover { text-decoration: underline; text-underline-offset: .3em; }
+    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; padding-block: clamp(2.5rem, 6vw, 5rem) 2rem; }
+    .hero h1 { font: 850 clamp(3.85rem, 9vw, 7.65rem)/.91 system-ui, sans-serif; letter-spacing: -.075em; }
+    .hero h1 span { display: block; margin-bottom: .75rem; color: var(--purple); font: 700 1.125rem/1.35 "Segoe UI", "Microsoft YaHei", sans-serif; letter-spacing: normal; }
+    .slogan { margin: 1.4rem 0 .65rem; font-size: clamp(1.15rem, 2.1vw, 1.55rem); font-weight: 750; line-height: 1.5; }
+    .intro { color: var(--muted); max-width: 38rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; }
+    .button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: .53rem 1.12rem; border: 1px solid var(--purple); border-radius: 999px; color: var(--purple); font-weight: 650; font-size: .9rem; }
+    .button.primary { background: var(--purple); color: white; }
+    .button:hover { box-shadow: 0 0 0 2px var(--purple); }
+    .mosaic { min-width: 0; display: grid; grid-template: 1fr 1fr / 1.16fr 1fr; gap: .65rem; height: clamp(19rem, 36vw, 29rem); }
+    .mosaic figure { position: relative; min-height: 0; min-width: 0; overflow: hidden; border-radius: 1.15rem; background: #d8d2f1; }
+    .mosaic figure:first-child { grid-row: span 2; }
+    .mosaic figure:first-child img { object-position: 50% 32%; }
+    .mosaic figure:last-child img { object-position: 50% 16%; }
+    .mosaic figcaption { position: absolute; left: .6rem; bottom: .6rem; background: #fff; color: var(--ink); font-size: .82rem; padding: .18rem .56rem; border-radius: .5rem; }
+    .quick-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; padding-bottom: 1.7rem; }
+    .quick-links a { padding: .72rem .9rem; border-radius: .85rem; background: white; border: 1px solid transparent; }
+    .quick-links a:nth-child(2) { background: #f8dfcf; }
+    .quick-links a:nth-child(3) { background: #d9efe3; }
+    .quick-links a:hover { border-color: currentColor; }
+    .quick-links strong, .quick-links span { display: block; }
+    .quick-links span { color: var(--muted); font-size: .875rem; }
+    .stories { display: grid; gap: 1.2rem; padding-block: clamp(2rem, 5vw, 4rem); }
+    .story { display: grid; grid-template-columns: 1fr .66fr; gap: clamp(1.25rem, 4vw, 3.2rem); padding: clamp(1.25rem, 4vw, 3rem); border-radius: 1.4rem; background: #f6f4ff; align-items: center; scroll-margin-top: 1rem; }
+    .story:nth-child(2) { background: #fff1e8; }
+    .story:nth-child(3) { background: #eaf6ee; }
+    .story:nth-child(4) { background: #fff7e3; }
+    .story:nth-child(5) { background: #eef0ff; }
+    .story h2 { font-size: clamp(1.65rem, 4vw, 2.4rem); line-height: 1.25; margin-bottom: .8rem; }
+    .story p { color: var(--muted); max-width: 46ch; }
+    .story p + p { margin-top: .8rem; }
+    .story-media { min-width: 0; }
+    .story-media img { aspect-ratio: 4 / 3; height: auto; border-radius: .85rem; background: #e0dbf1; }
+    .story-media figcaption { font-size: .82rem; color: var(--muted); padding-top: .35rem; }
+    #sports .story-media img { object-position: center 46%; }
+    #community .story-media img { object-position: center 44%; }
+    #next .story-media img { object-position: center 61%; }
+    .study-card { background: var(--paper); margin: 0; padding: 1.05rem 1.15rem; border-radius: .85rem; }
+    .study-card dt { font-weight: 700; color: var(--purple); }
+    .study-card dd { margin: 0 0 .75rem; color: var(--muted); font-size: .9rem; }
+    .study-card dd:last-child { margin-bottom: 0; }
+    .footer { border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: .9rem; padding-block: .75rem; color: var(--muted); font-size: .9rem; }
+    .back { display: inline-flex; min-height: 44px; align-items: center; color: var(--purple); }
+    @media (max-width: 55rem) {
+      .topbar { flex-wrap: wrap; gap: .4rem 1rem; }
+      .nav { gap: 0 .9rem; }
+      .hero { gap: 1.5rem; }
+    }
+    @media (max-width: 45rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .topbar { display: block; padding: .8rem 0 .25rem; }
+      .brand { display: inline-block; }
+      .nav { margin-top: .4rem; gap: 0 .8rem; }
+      .hero, .story { grid-template-columns: minmax(0, 1fr); }
+      .hero { padding-top: 2rem; }
+      .mosaic { height: clamp(16rem, 70vw, 24rem); }
+      .quick-links { gap: .45rem; }
+      .quick-links a { padding: .55rem; }
+      .quick-links span { font-size: .8rem; }
+      .story p { max-width: none; }
+    }
+    @media (max-width: 23rem) {
+      .quick-links { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="masthead" id="top">
+    <div class="wrap topbar">
+      <a class="brand" href="#top" aria-label="Alina，首页">Alina.</a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#about">首页</a>
+        <a href="#learning">学习与项目</a>
+        <a href="#creative">写作与艺术</a>
+        <a href="#sports">我的球场</a>
+        <a href="#community">社区与生活</a>
+        <a href="#next">接下来</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="masthead">
+      <div class="wrap">
+        <section class="hero" id="about" aria-labelledby="home-heading">
+          <div>
+            <h1 id="home-heading"><span>你好，我是</span>Alina!</h1>
+            <p class="slogan">把好奇变成问题，把想法变成作品。</p>
+            <p class="intro">我是一名在温哥华读九年级的学生。我喜欢数学、生物和心理学，也喜欢写故事、画画和打排球。我常常从一个问题开始：纸板做的船能载人吗？如果神话里的角色闯进一场学校旅行，故事会怎么发展？这个网站收录了我做过的项目、喜欢的作品，还有一些我想继续追下去的问题。</p>
+            <div class="actions">
+              <a class="button primary" href="#creative">看看我的作品</a>
+              <a class="button" href="#community">认识我</a>
+            </div>
+          </div>
+          <div class="mosaic">
+            <figure><img src="images/avatar.jpg" alt="Alina 的个人肖像" fetchpriority="high"><figcaption>关于我</figcaption></figure>
+            <figure><img src="images/peace.jpg" alt="彩色水纹中的虎鲸画作"><figcaption>绘画</figcaption></figure>
+            <figure><img src="images/hollyburn.jpg" alt="Alina 在羽毛球场上举起奖杯"><figcaption>球场</figcaption></figure>
+          </div>
+        </section>
+        <nav class="quick-links" aria-label="精选内容">
+          <a href="#learning"><strong>动手做项目</strong><span>纸板船挑战</span></a>
+          <a href="#creative"><strong>写一个故事</strong><span>《The Field Trip》</span></a>
+          <a href="#sports"><strong>一起打球</strong><span>羽毛球与排球</span></a>
+        </nav>
+      </div>
+    </div>
+    <div class="wrap stories">
+        <section class="story" id="learning" aria-labelledby="learning-heading">
+          <div>
+            <h2 id="learning-heading">学习与项目</h2>
+          <p>八年级时，我和队友用硬纸板和胶带造了一艘船。我当船长，和大家一起把船划过泳池。船没有翻，也没进水。这是我喜欢的学习方式：先有一个问题，动手试试，再看结果和原来的想法有什么不同。</p>
+          <p>我也喜欢在课堂之外学新东西。我先后参加了巴尔的摩和洛杉矶的 Johns Hopkins Center for Talented Youth（CTY）暑期项目。在 Heritage Fair，我做过一项关于加拿大历史人物的研究，并把项目带到了列治文地区展。无论是做实验还是查资料，我都喜欢追问一句：「我们怎么知道？」</p>
+          </div>
+          <!-- Use images/cty-biology.jpg here once the original CTY album photo is available. -->
+          <dl class="study-card">
+            <dt>纸板船挑战</dt><dd>硬纸板、胶带和一次泳池试航</dd>
+            <dt>CTY 暑校</dt><dd>巴尔的摩与洛杉矶</dd>
+            <dt>Heritage Fair</dt><dd>加拿大历史人物研究</dd>
+          </dl>
+        </section>
+        <section class="story" id="creative" aria-labelledby="creative-heading">
+          <div>
+            <h2 id="creative-heading">写作与艺术</h2>
+          <p>我喜欢写短篇故事，因为我可以让角色做出完全不同的选择，再看看故事会走到哪里。在《The Field Trip》里，一场学校旅行卷入了神话众神引起的冲突，几个朋友得一起想办法面对它。我也用中文写过和家人逛庙会的故事，记下那些平时容易错过的小细节。</p>
+          <p>画画时，我常常从动物和自然找灵感。《在和平中遨游》画的是一头游过彩色水纹的虎鲸，《黎明的森林》画的是暗色树影和发亮的天空。我的作品曾在 2021 年 Songbird Art Contest 获得第四名。2022 年，我在「汉语桥」卑诗省赛区做中文演讲，获得了最佳声音奖。</p>
+          </div>
+          <figure class="story-media"><img src="images/peace.jpg" alt="一头虎鲸游过粉色、紫色与蓝色交织的水纹" loading="lazy"><figcaption>《在和平中遨游》</figcaption></figure>
+        </section>
+        <section class="story" id="sports" aria-labelledby="sports-heading">
+          <div>
+            <h2 id="sports-heading">我的球场</h2>
+          <p>我打羽毛球，也打排球。羽毛球双打让我学会留意搭档的位置，在很短的时间里决定谁来接球。2021 年，我和搭档拿到了 Hollyburn Junior Invitational 的 U11 女子双打第一名。同年，我获得了 ACE 羽毛球俱乐部的 MVP。</p>
+          <p>排球让我喜欢上了和一整队人配合的感觉。有时我负责发球，有时我得准备接起队友救回来的球。一场比赛里总有几球打得不顺，我喜欢大家在下一球开始前互相打气，然后重新站好位置。</p>
+          </div>
+          <figure class="story-media"><img src="images/hollyburn-trophy.jpg" alt="Hollyburn 少年羽毛球邀请赛的奖杯" loading="lazy"><figcaption>Hollyburn U11 女子双打第一名 · 2021</figcaption></figure>
+        </section>
+        <section class="story" id="community" aria-labelledby="community-heading">
+          <div>
+            <h2 id="community-heading">社区与生活</h2>
+          <p>我喜欢动物，也想知道怎样照顾它们。2025 年，我参加了 Delta Community Animal Shelter 的猫咪照护志愿者培训。2024 年圣诞节，我和妈妈一起参加了列治文医院医生合唱团的演出。一个是学习照顾动物，一个是和大家一起唱歌，都是我愿意花时间做的小事。</p>
+          <p>从天津夏令营回家后，我还记得第一次打天津快板时努力跟上节奏的样子。那次我们也动手做了包子和麻花，还试了木工。自己动手以后，我记住了许多光看介绍时不会留意的细节。</p>
+          </div>
+          <figure class="story-media"><img src="images/alina-with-cat.jpg" alt="Alina 在家与猫互动" loading="lazy"><figcaption>我在家和猫相处的一个瞬间</figcaption></figure>
+        </section>
+        <section class="story" id="next" aria-labelledby="next-heading">
+          <div>
+            <h2 id="next-heading">接下来</h2>
+          <p>我想继续学数学和生物，也想多了解生物化学、医学，以及医院里不同的人怎样一起照顾病人。我希望在学校多做一些可以亲手尝试的科学项目，继续写故事、打球，也找机会参加社区服务。以后我的兴趣可能会变，这个网站也会跟着我一起更新。</p>
+          </div>
+          <figure class="story-media"><img src="images/forest.jpg" alt="深色的树梢映着一片透亮的星空" loading="lazy"><figcaption>《黎明的森林》</figcaption></figure>
+        </section>
+      </div>
+  </main>
+  <footer class="wrap footer">
+    <span>Alina · 个人作品集</span>
+    <a class="back" href="#top">返回顶部</a>
+  </footer>
+</body>
+</html>
